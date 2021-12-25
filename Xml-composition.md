@@ -38,7 +38,7 @@ A typical apt xml looks like this:
 ```
 There is one root node, aptdata. The first child of aptdata is called movieclip, there is only one per xml. There are none to many resource nodes after movieclip, they are called "characters". Each character has an unique id, which equals to their postion, for example, the first one is 1, the second one is 2, and so on, this can not be changed without moving the node. 
 
-See [list of apt xml node types]().
+See [[list of all apt xml node types]].
 
 An example, TacticalHUD.apt, is shown below.
 ```xml
