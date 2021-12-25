@@ -2,3 +2,6 @@ This must be the first child of the [[movieclip]] node, it holds a list of all i
 
 ### Children
 - [[import]]
+
+### Parents
+- [[movieclip]]
