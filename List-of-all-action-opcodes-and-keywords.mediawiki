@@ -215,7 +215,7 @@ works like this:
 ```as
 global.std_mouseDropDownMenu
 .implements(
-glboal.IListboxEntryElementEventListener,
+global.IListboxEntryElementEventListener,
 global.IListboxEventListener,
 global.ICafe2_FocusableControl)
 ```
@@ -233,39 +233,53 @@ ICafe2_FocusableControl{
 |-
 |ActionRandom
 |0x30
-|
+|Assume it pushes a random value at the top of the stack. It pops the top value from the stack and use it as a parameter. The following code may push a number between 0 and 100. Though I haven't tested it.
+```
+EAPushByte 100
+ActionRandom
+```
 |-
 |ActionMBLength
 |0x31
-|
+|StringLength multi-byte version.
 |-
 |ActionOrd
 |0x32
-|
+|Not seen in ra3. Assume it pops a string, and pushes the ascii code of the first character of the string.
 |-
 |AcrionChr
 |0x33
-|
+|Not seen in ra3. Assume it pops a number, and pushes the character with the same ascii value.
 |-
 |ActionGetTimer
 |0x34
-|
+|Unsure how it works. There's one in main_mouse.apt, but it is followed by an ActionPop.
 |-
 |ActionMBSubString
 |0x35
-|
+|SubString, multi-byte version.
 |-
 |ActionMBOrd
 |0x36
-|
+|Ord, multi-byte version. 
 |-
 |ActionMBChr
 |0x37
-|
+|Chr, multi-byte version.
 |-
 |ActionDelete
 |0x3a
-|
+|Operator delete. Delete a property from an object. This operator use the last 2 values from the stack, and is always followed by an ActionPop. Assume it pushes something as well.
+```
+EAPushThis
+EAPushConstant "m_localMessageHandlerFunc"
+ActionDelete
+ActionPop
+```
+may work like
+```
+delete this.m_localMessageHandlerFunc;
+```
 |-
 |ActionDelete2
 |0x3b
