@@ -6,55 +6,55 @@
 |-
 |ActionEnd
 |0x00
-|
+|Mark the end of a script.
 |-
 |ActionNextFrame
 |0x04
-|
+|Not seen in any ra3 apt files. Assume it jumps the animation to next frame.
 |-
 |ActionPrevFrame
 |0x05
-|
+|Not seen in any ra3 apt files. Assume it jumps the animation to previous frame.
 |-
 |ActionPlay
 |0x06
-|
+|Continue to play the animation.
 |-
 |ActionStop
 |0x07
-|
+|Pause the animation.
 |-
 |ActionToggleQuality
 |0x08
-|
+|Not seen in any ra3 apt files.
 |-
 |ActionStopSounds
 |0x09
-|
+|Not seen in any ra3 apt files. Assume it stops sound, but since ra3 apt doesn't have sounds embeded, the point is moot.
 |-
 |ActionAdd
 |0x0a
-|
+|Add operator, it pops the last two values in the stack, add them together and push the result at the top of the stack.
 |-
 |ActionSubtract
 |0x0b
-|
+|Subtract operator, it pops the last two values in the stack, does a subtract operation (with the right operand being the stack top), and push the result at the top of the stack.
 |-
 |ActionMultiply
 |0x0c
-|
+|Multiply operator, it pops the last two values in the stack, multiply them with each other, and push the result at the top of the stack.
 |-
 |ActionDivide
 |0x0d
-|
+|Divide operator, it pops the last two values in the stack, does a divide operation (with the right operand being the stack top), and push the result at the top of the stack.
 |-
 |ActionEqual
 |0x0e
-|
+|Logical equal to operator, it pops the last two values in the stack, does a logical equal to operation, and push the result at the top of the stack.
 |-
 |ActionLessThan
 |0x0f
-|
+|Logical less than operator, it pops the last two values in the stack, does a logical less than operation, and push the result at the top of the stack.
 |-
 |ActionLogicalAnd
 |0x10
