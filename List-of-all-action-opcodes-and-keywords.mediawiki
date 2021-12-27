@@ -141,39 +141,60 @@ Since 9 stands for the height property of a movieclip according to OpenSage sour
 |-
 |ActionSetProperty
 |0x23
-|
+|Pop the last 3 values from the stack, set a property value of a movieclip to the top of the stack. See ActionGetProperty for more information.<br>
+The following script
+```
+EAPushString ""
+EAPushByte 9
+EAPushByte 100
+ActionSetProperty
+```
+works like
+```as
+setProperty("", _height, 9)
+```
 |-
 |ActionDuplicateClip
 |0x24
-|
+|Not seen in ra3. Ra3 use duplicateMovieClip method to duplicate a movie clip.
 |-
 |ActionRemoveClip
 |0x25
-|
+|Remove a movieclip from the display list. It pops the top value of the stack and uses it as the parameter.
 |-
 |ActionTrace
 |0x26
-|
+|Debug track, useless in game.
 |-
 |ActionStartDrag
 |0x27
-|
+|Not seen in ra3.
 |-
 |ActionStopDrag
 |0x28
-|
+|Not seen in ra3.
 |-
 |ActionStringCompare
 |0x29
-|
+|Not seen in ra3.
 |-
 |ActionThrow
 |0x2a
-|
+|Not seen in ra3.
 |-
 |ActionCastOp
 |0x2b
-|
+|Pop the last 2 from the stack, cast a handle to given type and push the result. 
+Example:
+```
+EAPushValueOfVar "SomeClass"
+EAPushValueOfVar "val1"
+ActionCastOp
+```
+works like
+```as
+SomeClass(val1)
+```
 |-
 |ActionImplementsOp
 |0x2c
