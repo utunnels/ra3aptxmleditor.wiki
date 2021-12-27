@@ -1,0 +1,1 @@
+This node defines the background color of an apt animation frame. It only appears in the first frame of the movieclip, as far as I can see. It has no visible effect in game, because all apt movie clips seem to have transparent background.
