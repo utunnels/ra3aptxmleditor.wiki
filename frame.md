@@ -5,7 +5,6 @@ This node defines an apt animation frame. It seems a frame lasts 1/30 seconds, a
 - [[action]]
 - [[initaction]]
 - [[placeobject]]
-- [[poname]]
 - [[clipactions]]
 - [[clipaction]]
 
