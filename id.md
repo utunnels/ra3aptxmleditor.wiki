@@ -1,0 +1,1 @@
+The id attribute to a character node reflects its position in the character list. This can not be changed without moving the node to another position.
