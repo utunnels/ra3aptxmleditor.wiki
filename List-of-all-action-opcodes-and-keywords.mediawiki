@@ -126,7 +126,7 @@ works like
 |-
 |ActionGetProperty
 |0x22
-|Pop the last two values from the stack, get a property value from a movieclip, and push the property value at the top of the stack. The property is an integer value, you can check enum [PropertyType](https://github.com/OpenSAGE/OpenSAGE/blob/master/src/OpenSage.Game/Gui/Apt/ActionScript/Property.cs) in OpenSage source code for reference. If the name of the movieclip is "", it gets the property from current movieclip.<br>
+|Pop the last two values from the stack, get a property value from a movieclip, and push the property value at the top of the stack. The property is an integer value, you can check enum [[PropertyType|https://github.com/OpenSAGE/OpenSAGE/blob/master/src/OpenSage.Game/Gui/Apt/ActionScript/Property.cs]] in OpenSage source code for reference. If the name of the movieclip is "", it gets the property from current movieclip.<br>
 The following script
 ```
 EAPushString ""
@@ -137,8 +137,7 @@ works like
 ```as
 getProperty("", _height)
 ```
-Since 9 stands for the height property of a movieclip according to OpenSage source code. For some reason, ra3 apt sometimes use ActionGetMember and "_height" instead, I'm not sure if they work the same way.
-
+Since 9 stands for the height property of a movieclip according to OpenSage source code. For some reason, ra3 sometimes uses ActionGetMember and "_height" instead, I'm not sure if they work the same way.
 |-
 |ActionSetProperty
 |0x23
