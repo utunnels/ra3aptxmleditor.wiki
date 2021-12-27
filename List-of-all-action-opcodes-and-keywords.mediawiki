@@ -34,47 +34,47 @@
 |-
 |ActionAdd
 |0x0a
-|Add operator, it pops the last two values in the stack, add them together and push the result at the top of the stack.
+|Add operator, it pops the last two values in the stack, add them together and pushes the result at the top of the stack.
 |-
 |ActionSubtract
 |0x0b
-|Subtract operator, it pops the last two values in the stack, does a subtract operation (with the right operand being the stack top), and push the result at the top of the stack.
+|Subtract operator, it pops the last two values in the stack, does a subtract operation (with the right operand being the stack top), and pushes the result at the top of the stack.
 |-
 |ActionMultiply
 |0x0c
-|Multiply operator, it pops the last two values in the stack, multiply them with each other, and push the result at the top of the stack.
+|Multiply operator, it pops the last two values in the stack, multiply them with each other, and pushes the result at the top of the stack.
 |-
 |ActionDivide
 |0x0d
-|Divide operator, it pops the last two values in the stack, does a divide operation (with the right operand being the stack top), and push the result at the top of the stack.
+|Divide operator, it pops the last two values in the stack, does a divide operation (with the right operand being the stack top), and pushes the result at the top of the stack.
 |-
 |ActionEqual
 |0x0e
-|Logical equal to operator, it pops the last two values in the stack, does a logical equal to operation, and push the result at the top of the stack.
+|Logical equal to operator, it pops the last two values in the stack, does a logical equal to operation, and pushes the result at the top of the stack.
 |-
 |ActionLessThan
 |0x0f
-|Logical less than operator, it pops the last two values in the stack, does a logical less than operation, and push the result at the top of the stack.
+|Logical less than operator, it pops the last two values in the stack, does a logical less than operation, and pushes the result at the top of the stack.
 |-
 |ActionLogicalAnd
 |0x10
-|
+|Logical and operator, it pops the last two values in the stack, does a logical and operation, and pushes the result at the top of the stack.
 |-
 |ActionLogicalOr
 |0x11
-|
+|Logical or operator, it pops the last two values in the stack, does a logical or operation, and pushes the result at the top of the stack.
 |-
 |ActionLogicalNot
 |0x12
-|
+|Logical or operator, it pops the last value in the stack, does a logical not operation, and pushes the result at the top of the stack.
 |-
 |ActionStringEq
 |0x13
-|
+|It pops the last two values in the stack, convert them to string, does a logical equal to operation, and pushes the result at the top of the stack.
 |-
 |ActionStringLength
 |0x14
-|
+|Not seen in any ra3 apt files. Assume it pops and calculates the length of the last value(a string value) on the stack and pushes the value at the top of the stack.
 |-
 |ActionSubString
 |0x15
