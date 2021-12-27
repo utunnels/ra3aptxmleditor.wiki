@@ -278,7 +278,7 @@ ActionPop
 ```
 may work like
 ```
-delete this.m_localMessageHandlerFunc;
+this.removeChild(m_localMessageHandlerFunc);
 ```
 |-
 |ActionDelete2
