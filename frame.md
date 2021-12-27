@@ -1,7 +1,13 @@
 This node defines an apt animation frame. It seems a frame lasts 1/30 seconds, at least in Red Alert 3.
 
 ### Children
-- [[export]]
+- [[background]]
+- [[action]]
+- [[initaction]]
+- [[placeobject]]
+- [[poname]]
+- [[clipactions]]
+- [[clipaction]]
 
 ### Parents
 - [[frames]]
