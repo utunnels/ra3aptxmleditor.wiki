@@ -47,3 +47,19 @@ label67:
 ActionStop
 ActionEnd
 ```
+The following code from above:
+```
+EAPushConstant "FSCommand:"
+EAPushConstant "OnInitialized"
+EAPushThis
+EAPushByte 2
+EAPushConstant "qualifyName"
+ActionCallFunction
+ActionStringConcat
+EAPushConstant ""
+ActionGetURL2
+```
+Can be interpreted into something like:
+`
+getURL2("FSCommand:"+qualifyName(this,"OnInitialized"), "")
+`
