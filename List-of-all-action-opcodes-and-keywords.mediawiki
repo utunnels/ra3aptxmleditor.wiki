@@ -222,7 +222,6 @@ public class std_mouseDropDownMenu implements IListboxEntryElementEventListener,
 }
 
 ```
-Assume it is used to 
 |-
 |ActionRandom
 |0x30
