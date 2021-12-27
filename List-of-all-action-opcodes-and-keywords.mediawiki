@@ -34,43 +34,43 @@
 |-
 |ActionAdd
 |0x0a
-|Add operator, it pops the last two values in the stack, add them together and pushes the result at the top of the stack.
+|Add operator, it pops the last two values from the stack, add them together and pushes the result at the top of the stack.
 |-
 |ActionSubtract
 |0x0b
-|Subtract operator, it pops the last two values in the stack, does a subtract operation (with the right operand being the stack top), and pushes the result at the top of the stack.
+|Subtract operator, it pops the last two values from the stack, does a subtract operation (with the right operand being the stack top), and pushes the result at the top of the stack.
 |-
 |ActionMultiply
 |0x0c
-|Multiply operator, it pops the last two values in the stack, multiply them with each other, and pushes the result at the top of the stack.
+|Multiply operator, it pops the last two values from the stack, multiply them with each other, and pushes the result at the top of the stack.
 |-
 |ActionDivide
 |0x0d
-|Divide operator, it pops the last two values in the stack, does a divide operation (with the right operand being the stack top), and pushes the result at the top of the stack.
+|Divide operator, it pops the last two values from the stack, does a divide operation (with the right operand being the stack top), and pushes the result at the top of the stack.
 |-
 |ActionEqual
 |0x0e
-|Logical equal to operator, it pops the last two values in the stack, does a logical equal to operation, and pushes the result at the top of the stack.
+|Logical equal to operator, it pops the last two values from the stack, does a logical equal to operation, and pushes the result at the top of the stack.
 |-
 |ActionLessThan
 |0x0f
-|Logical less than operator, it pops the last two values in the stack, does a logical less than operation, and pushes the result at the top of the stack.
+|Logical less than operator, it pops the last two values from the stack, does a logical less than operation, and pushes the result at the top of the stack.
 |-
 |ActionLogicalAnd
 |0x10
-|Logical and operator, it pops the last two values in the stack, does a logical and operation, and pushes the result at the top of the stack.
+|Logical and operator, it pops the last two values from the stack, does a logical and operation, and pushes the result at the top of the stack.
 |-
 |ActionLogicalOr
 |0x11
-|Logical or operator, it pops the last two values in the stack, does a logical or operation, and pushes the result at the top of the stack.
+|Logical or operator, it pops the last two values from the stack, does a logical or operation, and pushes the result at the top of the stack.
 |-
 |ActionLogicalNot
 |0x12
-|Logical or operator, it pops the last value in the stack, does a logical not operation, and pushes the result at the top of the stack.
+|Logical or operator, it pops the last value from the stack, does a logical not operation, and pushes the result at the top of the stack.
 |-
 |ActionStringEq
 |0x13
-|It pops the last two values in the stack, convert them to string, does a logical equal to operation, and pushes the result at the top of the stack.
+|It pops the last two values from the stack, convert them to string, does a logical equal to operation, and pushes the result at the top of the stack.
 |-
 |ActionStringLength
 |0x14
@@ -90,23 +90,55 @@
 |-
 |ActionGetVariable
 |0x1c
-|Pop the last value on the stack, and push the value of the variable named by it at the top of the stack. This action is the fallback version of EAPushValueOfVar, which uses a single byte indexed constant as its parameter.
+|Pop the last value of the stack, and push the value of the variable named by it at the top of the stack. This action is the fallback version of EAPushValueOfVar, which uses a single byte indexed constant as its parameter.
 |-
 |ActionSetVariable
 |0x1d
-|
+|Pop the last two values from the stack, set the variable named by the older value to the newer value.<br><br>
+The following script
+```
+EAPushString "dog"
+EAPushString "Tom"
+ActionSetVariable
+```
+works like
+```as
+dog = "Tom"
+```
 |-
 |ActionSetTargetExpression
 |0x20
-|
+|Not seen in any ra3 apt files.
 |-
 |ActionStringConcat
 |0x21
-|
+|Pop the last two values from the stack, join them together, then push the result at the top of the stack.
+The following script
+```
+EAPushString "dog"
+EAPushString "Tom"
+ActionStringConcat
+```
+works like
+```as
+"dog"+"Tom"
+```
 |-
 |ActionGetProperty
 |0x22
-|
+|Pop the last two values from the stack, get a property value from a movieclip, and push the property value at the top of the stack. The property is an integer value, you can check enum [PropertyType](https://github.com/OpenSAGE/OpenSAGE/blob/master/src/OpenSage.Game/Gui/Apt/ActionScript/Property.cs) in OpenSage source code for reference. If the name of the movieclip is "", it gets the property from current movieclip.<br>
+The following script
+```
+EAPushString ""
+EAPushByte 9
+ActionGetProperty
+```
+works like
+```as
+getProperty("", _height)
+```
+Since 9 stands for the height property of a movieclip according to OpenSage source code. For some reason, ra3 apt sometimes use ActionGetMember and "_height" instead, I'm not sure if they work the same way.
+
 |-
 |ActionSetProperty
 |0x23
