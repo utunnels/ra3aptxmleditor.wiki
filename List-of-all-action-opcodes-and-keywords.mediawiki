@@ -198,7 +198,23 @@ SomeClass(val1)
 |-
 |ActionImplementsOp
 |0x2c
-|
+|Implements interfaces. An example:
+```
+EAPushGlobal
+EAGetNamedMember "ICafe2_FocusableControl"
+EAPushGlobal
+EAGetNamedMember "IListboxEventListener"
+EAPushGlobal
+EAGetNamedMember "IListboxEntryElementEventListener"
+EAPushByte 3
+EAPushGlobal
+EAGetNamedMember "std_mouseDropDownMenu"
+ActionImplementsOp
+```
+works like this:
+```as
+global.std_mouseDropDownMenu.implements(glboal.IListboxEntryElementEventListener,global.IListboxEventListener,global.ICafe2_FocusableControl)
+```
 |-
 |ActionRandom
 |0x30
