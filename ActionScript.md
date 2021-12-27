@@ -1,4 +1,4 @@
-Not to be confused with macromedia's ActionScript. This is a modified version by EA, and is already compiled into byte-code format. The editor converts them to a more human-readable format, but still it is a farcry from the original ActionScript. An example is shown below, notice all keywords are case sensitive, for now, it is recommended that you copy and paste existing code and change their values.
+Not to be confused with macromedia's ActionScript. This is a modified version by EA, and is already compiled into byte-code format. The editor converts them to a more human-readable format, but still it is a farcry from the original ActionScript. An example is shown below, notice all keywords are case sensitive, for now, it is recommended that you copy and paste existing code and change their values. See [[list of all action opcodes]].
 
 ```
 function SetOpacity(flags:SupressSuper|SupressArguments|SupressThis, regs:2, reg1:opacity, )
