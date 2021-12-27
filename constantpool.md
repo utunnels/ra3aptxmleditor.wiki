@@ -7,3 +7,4 @@ The constantpool is hidden from the editor user, but it is used by xml2apt and i
 - [[action]]
 - [[initaction]]
 - [[clipaction]]
+- [[buttonaction]]
