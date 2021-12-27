@@ -215,6 +215,14 @@ works like this:
 ```as
 global.std_mouseDropDownMenu.implements(glboal.IListboxEntryElementEventListener,global.IListboxEventListener,global.ICafe2_FocusableControl)
 ```
+Perhaps it is something like this before the script is compiled:
+```as
+public class std_mouseDropDownMenu implements IListboxEntryElementEventListener,IListboxEventListener,ICafe2_FocusableControl{
+
+}
+
+```
+Assume it is used to 
 |-
 |ActionRandom
 |0x30
