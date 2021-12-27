@@ -74,23 +74,23 @@
 |-
 |ActionStringLength
 |0x14
-|Not seen in any ra3 apt files. Assume it pops and calculates the length of the last value(a string value) on the stack and pushes the value at the top of the stack.
+|Not seen in any ra3 apt files. Assume it pops the last value on the stack(a string value), calculates its length and pushes the value at the top of the stack.
 |-
 |ActionSubString
 |0x15
-|
+|Not seen in any ra3 apt files. Ra3 uses the substring method of a string object instead.
 |-
 |ActionPop
 |0x17
-|
+|Pop the top value from the stack.
 |-
 |ActionInt
 |0x18
-|
+|Not seen in any ra3 apt files. Assume it converts the top value of the stack to integer.
 |-
 |ActionGetVariable
 |0x1c
-|
+|Pop the last value on the stack, and push the value of the variable named by it at the top of the stack. This action is the fallback version of EAPushValueOfVar, which uses a single byte indexed constant as its parameter.
 |-
 |ActionSetVariable
 |0x1d
